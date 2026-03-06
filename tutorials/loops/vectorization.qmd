@@ -1,0 +1,94 @@
+---
+title: "Vectorized Functions"
+---
+
+Loops are a flexible and intuitive, and apply functions are more efficient and compact that loops, but R offers an even
+more efficient options for many common types of iterative computation: *vectorization*. R is built
+around vectorized functions. Instead of iterating over each element in a data object one at a time, R’s vectorized functions
+simultaneously apply the same operation to each element, using optimized internal code.
+
+Vectorized code is usually both faster and clearer, because it avoids explicit looping and intermediate assignments. It
+also makes your code more expressive because the high-level operation you want to perform is directly reflected in the
+function call.
+
+For example, compare these three approaches to squaring each element of the numeric vector `x`.
+
+```{r}
+x <- 1:5
+
+# Using a loop
+out <- numeric(length(x))
+for (i in seq_along(x)) {
+  out[i] <- x[i]^2
+}
+out
+
+# Using sapply
+sapply(x, function(x) x^2)
+
+# Vectorized version
+x^2
+```
+
+All three produce the same result, but the vectorized expression `x^2` is simpler, easier to read/understand, and runs
+much more efficiently. Vectorized functions are also available when working with data frames or matrices. Suppose we
+want to compute the mean of each column in a data frame.
+
+```{r}
+df <- data.frame(a = 1:5, b = 6:10, c = 11:15)
+
+# Using a loop
+means <- numeric(ncol(df))
+for (i in seq_along(df)) {
+  means[i] <- mean(df[[i]])
+}
+means
+
+# Using apply()
+sapply(df, mean)
+
+# Vectorized function
+colMeans(df)
+```
+
+Again, the vectorized function is the most expressive and efficient way to achieve our goal. Due to internal
+optimization, the `sapply()` solution will be nearly as efficient as `colMeans()`, but the former is not as readable as
+the latter. In short, when you can use a vectorized function to solve a given problem, that's usually the best option.
+That said, loops remain valuable when each iteration depends on the result of the previous one, or when operations
+cannot be expressed as simple element-wise transformations.
+
+::: practice
+
+Vectorize the following loop that computes a quadratic transformation of the vector `x`.
+
+```{r}
+x <- 1:10
+out <- numeric(length(x))
+
+for (i in seq_along(x)) {
+  out[i] <- x[i]^2 + 3 * x[i] + 1
+}
+
+out
+```
+
+:::: {.panel-tabset}
+## {{< var tab_title.editor >}}
+
+```{webr-r}
+#| context: setup
+x <- 1:10
+```
+
+```{webr-r}
+```
+
+## {{< var tab_title.solution >}}
+
+```{r}
+out <- x^2 + 3 * x + 1
+out
+```
+::::
+
+:::

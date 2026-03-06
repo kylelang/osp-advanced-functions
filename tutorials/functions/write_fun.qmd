@@ -1,0 +1,161 @@
+---
+title: "Writing Your Own Functions"
+---
+
+User-defined functions are a very useful tool for programmatic data analysis in R. User-defined functions let you
+package logically related sequences of operations into a single reusable command, reduce repetition in your codebase,
+and make your code easier to read and maintain.
+
+To define a new function, we use the `function()` function. The general structure of such a command as follows:
+
+```{r}
+function_name <- function(arg1, arg2 = default_value) {
+  # body: create 'output' by doing some computation with 'arg1' and 'arg2'
+  return(output)
+}
+```
+
+A function definition has three main components:
+
+- *Name:* The symbol you assign to your new function
+   - You will use this name to call your function
+- *Arguments:* The inputs to your function
+   - Data objects that your function will use for computations
+   - Parameters that change how the function computes its output
+- *Body:* The code that executes when the function is called.
+   - This code operates on the input objects to produce the function's output object
+
+The `return()` statement specifies what the function should output, but it is optional. If omitted, R automatically
+returns the value of the last evaluated expression.
+
+Here's a very simple example of a user-defined function called `square()`.
+
+```{r}
+square <- function(x) {
+  x^2
+}
+```
+
+This function will take one argument, `x`, square it, and return the result, but the code above doesn't yet do that
+computation. At this point, we've only defined the `square()` function. Working with user-defined functions is a
+two-step process: first you define the function, then you call the function to do the desired computation. After
+defining the `square()` function, we call it like any other R function.
+
+```{r}
+square(4)
+```
+
+You can store the output, or call the function directly in part of a larger expression.
+
+```{r}
+out <- square(3)
+out + 2
+
+square(3) + 2
+```
+
+::: practice
+
+## Practice
+
+Write a "Hello World" function, and call your function.
+
+:::: {.panel-tabset}
+## {{< var tab_title.editor >}}
+
+```{webr-r}
+```
+
+## {{< var tab_title.hint >}}
+
+You can use the `cat()` function to print a character string to the R console.
+
+## {{< var tab_title.solution >}}
+
+```{r}
+hello <- function() cat("Hello, World!")
+hello()
+```
+::::
+
+:::
+
+In R, functions are first-class objects just like vectors, lists, or data frames. That means, you can assign and
+manipulate functions like any other R object.
+
+If you evaluate a function's name (without the trailing parentheses), you print it's definition.
+
+```{r}
+square
+```
+
+We can assign a function to a different symbol to make a copy of the function with a different name.
+
+```{r}
+sq <- square
+sq(4)
+square(4)
+```
+
+The main reason to write your own functions is to avoid repeating the same code. If you notice yourself copying and
+pasting the same few lines several times, that’s a good sign that those lines should become a function. This type of
+modularization makes your code more readable by grouping logically related operations into a single function whose
+purpose is easy to understand, and by abstracting away the confusing details to focus on the higher-level building
+blocks of your workflow.
+
+For example, suppose you frequently rescale numeric variables to a 0-–1 range. You could naively apply the norming
+every time you needed to rescale a variable.
+
+```{r}
+rng <- range(mtcars$hp)
+mtcars$hp01 <- (mtcars$hp - rng[1]) / (rng[2] - rng[1])
+
+head(mtcars)
+```
+
+However, you'd be much better off defining a function that does the norming and calling that function whenever needed.
+
+```{r}
+rescale <- function(x) {
+  rng <- range(x)
+  (x - rng[1]) / (rng[2] - rng[1])
+}
+
+mtcars$hp01 <- rescale(mtcars$hp)
+
+head(mtcars)
+```
+
+The `rescale()` function now performs a well-defined transformation in a single, descriptive call.
+
+::: practice
+
+## Practice
+
+Write a function that takes a temperature in Fahrenheit as input and returns the equivalent temperature in Celsius. Use
+your function to convert the following temperatures:
+
+1. 212 F
+1. 98.6 F
+1. 32 F
+1. -40 F
+
+:::: {.panel-tabset}
+## {{< var tab_title.editor >}}
+
+```{webr-r}
+```
+
+## {{< var tab_title.hint >}}
+
+The formula to convert degree Fahrenheit ($F$) to degrees Celsius ($C$) is: $C = (F - 32) * 5/9$.
+
+## {{< var tab_title.solution >}}
+
+```{r}
+f2c <- function(f) (f - 32) * 5 / 9
+f2c(c(212, 98.6, 32, -40))
+```
+::::
+
+:::

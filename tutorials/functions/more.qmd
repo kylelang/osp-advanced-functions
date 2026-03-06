@@ -1,0 +1,201 @@
+---
+title: "Adding Complexity"
+---
+
+## Multiple Arguments and Default Values
+
+You are perfectly free to create functions that take multiple arguments.
+
+```{r}
+bmi <- function(ht, wt) {
+  wt / ht^2
+}
+
+bmi(1.94, 105)
+```
+
+Not all arguments need to be used as input data. Some arguments can be control parameters that change the behavior of
+the function. In the following example, the `cm` argument is a logical switch that indicates whether `ht` is given in
+centimeters (`cm = TRUE`) or meters (`cm = FALSE`).
+
+```{r}
+bmi <- function(ht, wt, cm) {
+  # Convert 'ht' to meters, if necessary
+  ht <- ifelse(cm, ht / 100, ht)
+  wt / ht^2
+}
+
+bmi(194, 105, cm = TRUE)
+```
+
+You can also specify default values for some arguments. In the following example, we assume that most users will specify
+height in centimeters, so we set an appropriate default value for the `cm` argument.
+
+```{r}
+bmi <- function(ht, wt, cm = TRUE) {
+  # Convert 'ht' to meters, if necessary
+  ht <- ifelse(cm, ht / 100, ht)
+  wt / ht^2
+}
+
+bmi(194, 105)
+bmi(1.94, 105, FALSE)
+```
+
+Now, when we don't specify a value for `cm` in the function call, the default value of `cm = TRUE` is used. Default
+arguments are useful because they focus attention on just the essential inputs, while still allowing the flexibility to
+adjust the values of all arguments, if necessary.
+
+## Return Values
+
+A function can only return a single object, but that object can be any kind of R object.
+
+```{r}
+# Return a vector
+colMin <- function(x) sapply(x, min)
+
+colMin(mtcars)
+
+# Return a data frame
+sampleRows <- function(x, n = nrow(x)) x[sample(1:nrow(x), n), ]
+
+sampleRows(mtcars, 4)
+```
+
+Since R lists can hold arbitrary collections of other R objects, we can easily work around the "limitation" of returning
+only one object by packing our results into a list.
+
+```{r}
+summarizeVector <- function(x, useCompCases = TRUE) {
+  m <- mean(x, na.rm = useCompCases)
+  s <- sd(x, na.rm = useCompCases)
+  n <- sum(!is.na(x))
+  
+  list(mean = m, sd = s, n = n)
+}
+
+summarizeVector(c(1, 2, 3, 4, NA))
+```
+
+## Scoping
+
+When you define a function, R automatically creates a new environment wherein all the commands in the function's body
+are executed. Any variables created inside the function are so-called *local* variables that exist only within the
+function's temporary environment. Code outside the function doesn't know about any local variables created inside a
+function, and all local variables are destroyed when the function finishes running.
+
+```{r, error = TRUE}
+add_one <- function(x) {
+  y <- x + 1
+  return(y)
+}
+
+add_one(4)
+
+y
+```
+
+In this example, `y` only exists within the local scope of the `add_one()` function. Once `add_one()` finishes its
+calculations and returns its output value, `y` disappears. This isolation prevents functions from accidentally modifying
+your global workspace.
+
+Functions can still access variables defined outside their local scope (e.g., in the global environment), but they won’t
+modify those variables as part of the calculations done in the body code.
+
+```{r}
+x <- 10
+increment <- function() {
+  x + 1
+}
+increment()
+
+x
+```
+
+Although, our functions can access objects in the global environment, it's bad practice to rely on this behavior. To
+reduce ambiguity, you should explicitly define the data your function needs through appropriate arguments.
+
+```{r, error = TRUE}
+x <- 1:10
+increment <- function(x) {
+  x + 1
+}
+increment()
+increment(12)
+
+x
+```
+
+The separation between a function’s internal environment and the global workspace is a fundamental principle of R. It
+ensures that functions are self-contained, predictable, and don't cause unwanted side effects.
+
+## Anonymous Functions
+
+Often, you will need a simple one-off function to perform a quick operation. For example, as part of an apply statement.
+In these cases, you can supply the necessary function definition as an argument to another function. These short-lived,
+temporary functions are known as *anonymous functions*.
+
+In the following example, we define an anonymous function to square all the elements in a vector treated with
+`sapply()`.
+
+```{r}
+sapply(1:5, FUN = function(x) x^2)
+```
+
+When defining anonymous functions, we can use the shorthand syntax `\()` in lieu of `function()`. Though, it's
+debatable whether typing seven fewer characters is sufficient compensation for the loss of readability.
+
+```{r}
+sapply(1:5, FUN = \(x) x^2)
+```
+
+::: practice
+
+a. Write a function that takes a single numeric argument and returns a character string describing whether the number is
+`"positive"`, `"negative"`, or `"zero"`. 
+
+a. Add a second argument to your function that allows the user to specify whether they want the output in uppercase or
+lowercase letters. The default should be lowercase.
+
+:::: {.panel-tabset}
+## {{< var tab_title.editor >}}
+
+```{webr-r}
+```
+
+## {{< var tab_title.hint >}}
+
+To convert all characters to uppercase, you can use the `toupper()` function.
+
+## {{< var tab_title.solution >}}
+
+```{r}
+# a 
+describe_number <- function(num) {
+  if (num > 0) {
+    return("positive")
+  } else if (num < 0) {
+    return("negative")
+  } else {
+    return("zero")
+  }
+}
+
+# b
+describe_number <- function(num, to_upper = FALSE) {
+  if (num > 0) {
+    result <- "positive"
+  } else if (num < 0) {
+    result <- "negative"
+  } else {
+    result <- "zero"
+  }
+  if (to_upper) {
+    result <- toupper(result)
+  }
+  return(result)
+}
+```
+::::
+
+:::

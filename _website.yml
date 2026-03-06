@@ -38,20 +38,21 @@ website:
         - href: tutorials/pipes/diff_pipes.qmd
         - href: quizzes/pipes/index.qmd
           text: "Knowledge Quiz"
-      - section: tutorials/loop/index.qmd
+      - section: tutorials/loops/index.qmd
         text: "Loops"
         contents:
-          - href: tutorials/loop/for.qmd
-          - href: tutorials/loop/conditional.qmd
-          - href: tutorials/loop/vectorization.qmd
-          - href: quizzes/loop/index.qmd
+          - href: tutorials/loops/for.qmd
+          - href: tutorials/loops/conditional.qmd
+          - href: tutorials/loops/apply.qmd
+          - href: tutorials/loops/vectorization.qmd
+          - href: quizzes/loops/index.qmd
             text: "Knowledge Quiz"
-      - section: tutorials/user_fun/index.qmd
+      - section: tutorials/functions/index.qmd
         text: "User Defined Functions"
         contents:
-          - href: tutorials/user_fun/write_fun.qmd
-          - href: tutorials/user_fun/more.qmd
-          - href: quizzes/user_fun/index.qmd
+          - href: tutorials/functions/write_fun.qmd
+          - href: tutorials/functions/more.qmd
+          - href: quizzes/functions/index.qmd
             text: "Knowledge Quiz"
       - href: conclusion.qmd
 
@@ -61,6 +62,6 @@ website:
     left: |
       [![](/assets/images/UU_logo_2021_EN_BLACK.png){fig-alt="UU" width=200px}](https://uu.nl) 
     right: 
-      - text: "&copy; 2025"
+      - text: "&copy; 2026"
       - href: "https://github.com/open-stat-prog"
         text: Open-Stat-Prog
