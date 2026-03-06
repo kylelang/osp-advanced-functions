@@ -404,7 +404,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"id":1,"code":"","options":{"out-height":"","context":"interactive","editor-word-wrap":"true","fig-width":7,"fig-cap":"","editor-font-scale":"1","message":"true","comment":"","classes":"","output":"true","autorun":"false","read-only":"false","label":"unnamed-chunk-1","dpi":72,"editor-quick-suggestions":"false","results":"markup","warning":"true","fig-height":5,"out-width":"700px","editor-max-height":""}},{"id":2,"code":"","options":{"out-height":"","context":"interactive","editor-word-wrap":"true","fig-width":7,"fig-cap":"","editor-font-scale":"1","message":"true","comment":"","classes":"","output":"true","autorun":"false","read-only":"false","label":"unnamed-chunk-2","dpi":72,"editor-quick-suggestions":"false","results":"markup","warning":"true","fig-height":5,"out-width":"700px","editor-max-height":""}}];
+globalThis.qwebrCellDetails = [{"options":{"output":"true","fig-cap":"","editor-font-scale":"1","out-width":"700px","editor-quick-suggestions":"false","context":"interactive","label":"unnamed-chunk-1","warning":"true","read-only":"false","fig-width":7,"fig-height":5,"message":"true","comment":"","autorun":"false","editor-word-wrap":"true","results":"markup","out-height":"","editor-max-height":"","classes":"","dpi":72},"id":1,"code":""},{"options":{"output":"true","fig-cap":"","editor-font-scale":"1","out-width":"700px","editor-quick-suggestions":"false","context":"interactive","label":"unnamed-chunk-2","warning":"true","read-only":"false","fig-width":7,"fig-height":5,"message":"true","comment":"","autorun":"false","editor-word-wrap":"true","results":"markup","out-height":"","editor-max-height":"","classes":"","dpi":72},"id":2,"code":""}];
 
 </script>
 <script type="module">
@@ -1658,19 +1658,6 @@ globalThis.qwebrExecuteCode = async function (
 
 </script>
 <style>
-div.callout-practice.callout {
-  border-left-color: green;
-}
-div.callout-practice.callout-style-default > .callout-header {
-  background-color: rgb(from green r g b / 13%);
-}
-div.callout-practice .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-practice.callout-style-default .callout-icon::before, div.callout-practice.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 6 Free', FontAwesome;
-  font-style: normal;
-  content: '\f085' !important;
-  background-image: none;
-}
 div.callout-resource.callout {
   border-left-color: orange;
 }
@@ -1682,6 +1669,19 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f0c1' !important;
+  background-image: none;
+}
+div.callout-reading-advanced.callout {
+  border-left-color: red;
+}
+div.callout-reading-advanced.callout-style-default > .callout-header {
+  background-color: rgb(from red r g b / 13%);
+}
+div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 6 Free', FontAwesome;
+  font-style: normal;
+  content: '\f518' !important;
   background-image: none;
 }
 div.callout-reading.callout {
@@ -1697,17 +1697,17 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   content: '\f518' !important;
   background-image: none;
 }
-div.callout-reading-advanced.callout {
-  border-left-color: red;
+div.callout-practice.callout {
+  border-left-color: green;
 }
-div.callout-reading-advanced.callout-style-default > .callout-header {
-  background-color: rgb(from red r g b / 13%);
+div.callout-practice.callout-style-default > .callout-header {
+  background-color: rgb(from green r g b / 13%);
 }
-div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
+div.callout-practice .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-practice.callout-style-default .callout-icon::before, div.callout-practice.callout-titled .callout-icon::before {
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
-  content: '\f518' !important;
+  content: '\f085' !important;
   background-image: none;
 }
 </style>
@@ -1846,7 +1846,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
@@ -1855,32 +1855,49 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -1889,11 +1906,11 @@ window.Quarto = {
       <div class="sidebar-item-container"> 
             <a href="../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link active">
@@ -2327,7 +2344,7 @@ Practice
 {
     x^2
 }
-&lt;bytecode: 0x56454814bbb8&gt;</code></pre>
+&lt;bytecode: 0x55ae69aaeaa0&gt;</code></pre>
 </div>
 </div>
 <p>We can assign a function to a different symbol to make a copy of the function with a different name.</p>

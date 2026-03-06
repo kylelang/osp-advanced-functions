@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>for_vs_while – Advanced Functions in R</title>
+<title>vect – Advanced Functions in R</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -69,19 +69,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-div.callout-reading-advanced.callout {
-  border-left-color: red;
-}
-div.callout-reading-advanced.callout-style-default > .callout-header {
-  background-color: rgb(from red r g b / 13%);
-}
-div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 6 Free', FontAwesome;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
 div.callout-reading.callout {
   border-left-color: purple;
 }
@@ -106,6 +93,19 @@ div.callout-practice.callout-style-default .callout-icon::before, div.callout-pr
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f085' !important;
+  background-image: none;
+}
+div.callout-reading-advanced.callout {
+  border-left-color: red;
+}
+div.callout-reading-advanced.callout-style-default > .callout-header {
+  background-color: rgb(from red r g b / 13%);
+}
+div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 6 Free', FontAwesome;
+  font-style: normal;
+  content: '\f518' !important;
   background-image: none;
 }
 div.callout-resource.callout {
@@ -228,7 +228,7 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
@@ -237,32 +237,49 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -271,11 +288,11 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
       <div class="sidebar-item-container"> 
             <a href="../../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link">
@@ -332,20 +349,20 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
 
 <section id="question" class="level1">
 <h1>Question</h1>
-<p>What is the key difference between a <code>for</code> loop and a <code>while</code> loop?</p>
+<p>Which of the following is a vectorized operation in R?</p>
 <section id="answerlist" class="level2">
 <h2 class="anchored" data-anchor-id="answerlist">Answerlist</h2>
 <ul>
-<li>A <code>for</code> loop repeats a fixed number of times; a <code>while</code> loop repeats until a condition becomes false.</li>
-<li>A <code>for</code> loop is slower than a <code>while</code> loop.</li>
-<li>A <code>while</code> loop cannot contain conditional statements.</li>
-<li>A <code>for</code> loop can only iterate over numeric vectors.</li>
-<li>A <code>while</code> loop must always run at least once.</li>
-<li>A <code>for</code> loop cannot modify objects outside the loop.</li>
-<li>A <code>for</code> loop checks its condition at the end of the loop.</li>
-<li>A <code>while</code> loop cannot iterate over data frame columns.</li>
-<li>A <code>for</code> loop cannot be nested inside another loop.</li>
-<li>Both loops behave the same; the difference is only stylistic.</li>
+<li><code>y &lt;- x + 1</code></li>
+<li><code>lapply(x, function(i) i + 1)</code></li>
+<li><code>x * y * z</code> inside a loop</li>
+<li><code>apply(x, 1, sum)</code></li>
+<li><code>y &lt;- paste(x)</code></li>
+<li><code>y &lt;- c()</code></li>
+<li><code>x &lt;- runif</code></li>
+<li><code>for (i in 1:length(x)) y[i] &lt;- x[i] + 1</code></li>
+<li><code>repeat { y &lt;- x + 1 }</code></li>
+<li><code>if (x + 1) y</code></li>
 </ul>
 </section>
 </section>
@@ -354,34 +371,22 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
 <section id="answerlist-1" class="level2">
 <h2 class="anchored" data-anchor-id="answerlist-1">Answerlist</h2>
 <ul>
-<li><p>TRUE</p></li>
-<li><p>FALSE: a <code>for</code> loop is not necessarily slower than a <code>while</code> loop; performance depends on context.</p></li>
-<li><p>FALSE: a <code>while</code> loop can contain conditional statements.</p></li>
-<li><p>FALSE: a <code>for</code> loop can iterate over any iterable object, not just numeric vectors.</p></li>
-<li><p>FALSE: a <code>while</code> loop may not run at all if the condition is false at the start.</p></li>
-<li><p>FALSE: a <code>for</code> loop can modify objects outside the loop.</p></li>
-<li><p>FALSE: a <code>for</code> loop checks its condition at the beginning of the loop.</p></li>
-<li><p>FALSE: a <code>while</code> loop can iterate over data frame columns.</p></li>
-<li><p>FALSE: a <code>for</code> loop can be nested inside another loop.</p></li>
-<li><p>FALSE: Both loops have different behaviors and use cases.</p></li>
-<li><p>TRUE: 14 is strictly less than 48</p></li>
-<li><p>TRUE: 7 is equal to 7, and 7 is greater than or equal to 7</p></li>
-<li><p>TRUE: “alice” is not equal to “bob”, but “alice is equal to”alice”</p></li>
-<li><p>TRUE: 6 is not strictly greater than 7, and that result is negated</p></li>
-<li><p>TRUE: Trivially</p></li>
-<li><p>FALSE: Trivially</p></li>
-<li><p>FALSE: “foo” is not equal to “bar”</p></li>
-<li><p>FALSE: 7 is equal to 7, but 7 is not strictly greater than 7</p></li>
-<li><p>FALSE: “alice” is not equal to “bob”, and “alice” is equal to “alice”</p></li>
-<li><p>FALSE: “alice” is not equal to “bob”</p></li>
-<li><p>FALSE: Trivial negation</p></li>
-<li><p>FALSE: Trivially</p></li>
+<li>TRUE: This is a vectorized operation; R adds 1 to each element of <code>x</code> simultaneously.</li>
+<li>TRUE: <code>lapply</code> applies the function to each element of <code>x</code>, which is a form of vectorization.</li>
+<li>TRUE: Multiplying vectors element-wise is a vectorized operation, evwn if it’s inside a loop.</li>
+<li>TRUE: <code>apply</code> applies the <code>sum</code> function across rows of <code>x</code>, which is vectorized.</li>
+<li>TRUE: <code>paste</code> is vectorized and can operate on each element of <code>x</code>.</li>
+<li>FALSE: This simply initializes an empty vector, not a vectorized operation.</li>
+<li>FALSE: This assigns the function <code>runif</code> to <code>x</code>, not a vectorized operation.</li>
+<li>FALSE: This is a <code>for</code> loop, not vectorized.</li>
+<li>FALSE: This is an infinite <code>repeat</code> loop, not vectorized.</li>
+<li>FALSE: The <code>if</code> statement is not vectorized; it expects a single logical value.</li>
 </ul>
 </section>
 </section>
 <section id="meta-information" class="level1">
 <h1>Meta-information</h1>
-<p>exname: Difference between for and while loops extype: schoice exsolution: 1000000000 exshuffle: 5</p>
+<p>exname: Vectorized Operations extype: mchoice exsolution: 1111100000 exshuffle: 5</p>
 
 
 </section>

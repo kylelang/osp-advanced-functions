@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Knowledge Quiz: Tutorial 1 – Advanced Functions in R</title>
+<title>Conditional Functions – Advanced Functions in R</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -30,8 +64,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../tutorials/functions/index.html" rel="next">
-<link href="../../tutorials/loops/vectorization.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -71,27 +103,14 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-div.callout-resource.callout {
-  border-left-color: orange;
+div.callout-reading-advanced.callout {
+  border-left-color: red;
 }
-div.callout-resource.callout-style-default > .callout-header {
-  background-color: rgb(from orange r g b / 13%);
+div.callout-reading-advanced.callout-style-default > .callout-header {
+  background-color: rgb(from red r g b / 13%);
 }
-div.callout-resource .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-resource.callout-style-default .callout-icon::before, div.callout-resource.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 6 Free', FontAwesome;
-  font-style: normal;
-  content: '\f0c1' !important;
-  background-image: none;
-}
-div.callout-reading.callout {
-  border-left-color: purple;
-}
-div.callout-reading.callout-style-default > .callout-header {
-  background-color: rgb(from purple r g b / 13%);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f518' !important;
@@ -110,17 +129,30 @@ div.callout-practice.callout-style-default .callout-icon::before, div.callout-pr
   content: '\f085' !important;
   background-image: none;
 }
-div.callout-reading-advanced.callout {
-  border-left-color: red;
+div.callout-reading.callout {
+  border-left-color: purple;
 }
-div.callout-reading-advanced.callout-style-default > .callout-header {
-  background-color: rgb(from red r g b / 13%);
+div.callout-reading.callout-style-default > .callout-header {
+  background-color: rgb(from purple r g b / 13%);
 }
-div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f518' !important;
+  background-image: none;
+}
+div.callout-resource.callout {
+  border-left-color: orange;
+}
+div.callout-resource.callout-style-default > .callout-header {
+  background-color: rgb(from orange r g b / 13%);
+}
+div.callout-resource .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-resource.callout-style-default .callout-icon::before, div.callout-resource.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 6 Free', FontAwesome;
+  font-style: normal;
+  content: '\f0c1' !important;
   background-image: none;
 }
 </style>
@@ -129,7 +161,7 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
 <link rel="stylesheet" href="../../html/webex.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed slimcontent">
+<body class="nav-sidebar floating nav-fixed">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -175,7 +207,7 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/loops/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../quizzes/loops/index.html">Knowledge Quiz</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Conditional Functions</li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -230,41 +262,58 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -273,11 +322,11 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
       <div class="sidebar-item-container"> 
             <a href="../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link">
@@ -313,11 +362,11 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
         
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/loops/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../quizzes/loops/index.html">Knowledge Quiz</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Knowledge Quiz: Tutorial 1</h1>
+<h1 class="title">Conditional Functions</h1>
 </div>
 
 
@@ -334,83 +383,138 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
 </header>
 
 
-
-<div class="no-row-height column-margin column-container"><div class="">
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Click the check-mark button to check your answer.</li>
-<li>Click the question-mark button to see an explanation of the solution.</li>
-</ul>
-</div>
-</div>
-</div></div><div class="cell" data-layout-align="center">
-<div class="webex-question">
-<div class="webex-check webex-box">
-<p>What is the key difference between a <code>for</code> loop and a <code>while</code> loop?</p>
-<div id="webex-0c2b67fdd66e503d93e48a3fc9227136" class="webex-radiogroup" data-answer="a1IeUhoHSlRIBms=">
-<label><input type="radio" autocomplete="off" name="0c2b67fdd66e503d93e48a3fc9227136"><span>A <code>for</code> loop repeats a fixed number of times; a <code>while</code> loop repeats until a condition becomes false.</span></label><label><input type="radio" autocomplete="off" name="0c2b67fdd66e503d93e48a3fc9227136"><span>Both loops behave the same; the difference is only stylistic.</span></label><label><input type="radio" autocomplete="off" name="0c2b67fdd66e503d93e48a3fc9227136"><span>A <code>while</code> loop cannot contain conditional statements.</span></label><label><input type="radio" autocomplete="off" name="0c2b67fdd66e503d93e48a3fc9227136"><span>A <code>while</code> loop must always run at least once.</span></label><label><input type="radio" autocomplete="off" name="0c2b67fdd66e503d93e48a3fc9227136"><span>A <code>for</code> loop cannot modify objects outside the loop.</span></label>
-</div>
-</div>
-<div class="webex-solution">
-<ul>
-<li>TRUE</li>
-<li>FALSE: Both loops have different behaviors and use cases.</li>
-<li>FALSE: a <code>while</code> loop can contain conditional statements.</li>
-<li>FALSE: a <code>while</code> loop may not run at all if the condition is false at the start.</li>
-<li>FALSE: a <code>for</code> loop can modify objects outside the loop.</li>
-</ul>
-</div>
-</div>
-<div class="webex-question">
-<div class="webex-check webex-box">
-<p>Which of the following is a vectorized operation in R?</p>
-<div id="webex-d8aa52cead944e8b1e3ca2c0d57999c0" class="webex-checkboxgroup" data-answer="PwhNUBkDT1RNVWQ=">
-<label><input type="checkbox" autocomplete="off" name="d8aa52cead944e8b1e3ca2c0d57999c0"><span><code>repeat { y &lt;- x + 1 }</code></span></label><label><input type="checkbox" autocomplete="off" name="d8aa52cead944e8b1e3ca2c0d57999c0"><span><code>y &lt;- x + 1</code></span></label><label><input type="checkbox" autocomplete="off" name="d8aa52cead944e8b1e3ca2c0d57999c0"><span><code>y &lt;- paste(x)</code></span></label><label><input type="checkbox" autocomplete="off" name="d8aa52cead944e8b1e3ca2c0d57999c0"><span><code>lapply(x, function(i) i + 1)</code></span></label><label><input type="checkbox" autocomplete="off" name="d8aa52cead944e8b1e3ca2c0d57999c0"><span><code>x * y * z</code> inside a loop</span></label>
-</div>
-</div>
-<div class="webex-solution">
-<ul>
-<li>FALSE: This is an infinite <code>repeat</code> loop, not vectorized.</li>
-<li>TRUE: This is a vectorized operation; R adds 1 to each element of <code>x</code> simultaneously.</li>
-<li>TRUE: <code>paste</code> is vectorized and can operate on each element of <code>x</code>.</li>
-<li>TRUE: <code>lapply</code> applies the function to each element of <code>x</code>, which is a form of vectorization.</li>
-<li>TRUE: Multiplying vectors element-wise is a vectorized operation, evwn if it’s inside a loop.</li>
-</ul>
-</div>
-</div>
-<div class="webex-question">
-<div class="webex-check webex-box">
-<p>What is missing in the following R code so that the loop returns these values?</p>
+<p>The <code>ifelse()</code> and <code>switch()</code> functions implement implement the same type of conditional logic as abstract if/else statements.</p>
+<p>The <code>ifelse()</code> function implements a single if/else statement in functional form.</p>
 <div class="cell" data-layout-align="center">
-<p><code>{. .cell-code} for (i in 1:10) {   __________________   a &lt;- i^2    print(a) }</code></p>
-</div>
-<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="cn">TRUE</span>, <span class="st">"The condition was true"</span>, <span class="st">"The condition was false"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>result</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1
-[1] 4
-[1] 9
-[1] 16
-[1] 36
-[1] 49
-[1] 64
-[1] 81
-[1] 100</code></pre>
+<pre><code>[1] "The condition was true"</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="cn">FALSE</span>, <span class="st">"The condition was true"</span>, <span class="st">"The condition was false"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>result</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The condition was false"</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5624229</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(x <span class="sc">&gt;=</span> <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>result</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
 </div>
 </div>
-<p><input class="webex-solveme" id="webex-5288f6be8ef8fcb59b1f44a2e5c6dbc4" size="20" data-answer="bhBRXkYeC0UFWEYNT0MMUEEWEzs="></p>
+<p>The <code>ifelse()</code> function is vectorized.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>(x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">10</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] -0.210941991 -0.352981942 -0.572629970 -0.151335576 -0.016708740
+ [6]  0.005485966 -1.490895684 -0.193427654  0.137978906  1.119696213</code></pre>
 </div>
-<div class="webex-solution">
-<p>To skip the iteration when <code>i</code> is equal to 5, you need to add a conditional statement that checks for this condition and uses the <code>next</code> function to skip to the next iteration of the loop. The missing line is: <code>if (i == 5) next</code>.</p>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ifelse</span>(x <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"foo"</span>, <span class="st">"bar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "bar" "bar" "bar" "bar" "bar" "foo" "bar" "bar" "foo" "foo"</code></pre>
 </div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>(y <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="dv">10</span>, <span class="cn">TRUE</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 3 2 5 1 4 5 2 1 1 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ifelse</span>(y <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>, <span class="fu">paste</span>(y, <span class="st">"is even"</span>), <span class="fu">paste</span>(y, <span class="st">"is odd"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "3 is odd"  "2 is even" "5 is odd"  "1 is odd"  "4 is even" "5 is odd" 
+ [7] "2 is even" "1 is odd"  "1 is odd"  "1 is odd" </code></pre>
+</div>
+</div>
+<p>The <code>switch()</code> function picks the value to return by comparing the input value to list of options.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sky <span class="ot">&lt;-</span> <span class="st">"clear"</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>report <span class="ot">&lt;-</span> <span class="cf">switch</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  sky, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"clear"</span> <span class="ot">=</span> <span class="st">"Wear sunscreen"</span>,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="st">"partly cloudy"</span> <span class="ot">=</span> <span class="st">"Nice weather"</span>, <span class="st">"cloudy"</span> <span class="ot">=</span> <span class="st">"Too gray"</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>report</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Wear sunscreen"</code></pre>
+</div>
+</div>
+<p>For example, the following code will print a short message informing us if the value of <code>x</code> is even or odd.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">244</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (x <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(x, <span class="st">"is even."</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(x, <span class="st">"is odd."</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "244 is even."</code></pre>
+</div>
+</div>
+<p>The expression in the parentheses must evaluate to a length-one logical vector. In this example, the expression <code>x %% 2 == 0</code> checks if <code>x</code> is even by computing the remainder after dividing <code>x</code> by 2 and then checking if this value is equal to 0. If <code>x</code> is even, this expression will return <code>TRUE</code>, otherwise, the expression returns <code>FALSE</code>.</p>
+<p>We can use any expression that returns a length-one logical vector in an <code>if()</code> statement.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>temp <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>percip <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>sky <span class="ot">&lt;-</span> <span class="st">"clear"</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>check <span class="ot">&lt;-</span> temp <span class="sc">%in%</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span><span class="sc">:</span><span class="dv">15</span>) <span class="sc">&amp;</span> percip <span class="sc">&lt;</span> <span class="dv">10</span> <span class="sc">&amp;</span> sky <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"clear"</span>, <span class="st">"partly cloudy"</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(check) {</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Nice weather today."</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Bad weather today."</span>)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Bad weather today."</code></pre>
+</div>
+</div>
+<p>In this example, we parameterize the <code>if()</code> statement by checking the status of three variables:</p>
+<ol type="1">
+<li><code>temp</code>: The temperature</li>
+<li><code>percip</code>: Chance of percipitation</li>
+<li><code>sky</code>: Description of the sky cover</li>
+</ol>
+<p>Our code reports good weather if the temperature is between -5 and 15 degrees, the chance of percipitation is less than 10%, and the sky is clear or partly cloudy. Otherwise, our code reports bad weather.</p>
+<p>We can check more conditions by including <code>else if()</code> statements.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>temp <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>percip <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>sky <span class="ot">&lt;-</span> <span class="st">"cloudy"</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(temp <span class="sc">&gt;</span> <span class="dv">15</span>) {</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Too hot"</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (percip <span class="sc">&gt;</span> <span class="dv">10</span>) {</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Too wet"</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="sc">!</span>sky <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"clear"</span>, <span class="st">"partly cloudy"</span>)) {</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Too gray"</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Nice weather"</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Too wet"</code></pre>
+</div>
+</div>
+<p>This version checks the same three variables, and draws the same conclusion but does so via different logic. Here, we check each variable separately. If any variable is out-of-bounds, the code gives a negative report. It’s important to realize tha if/else statements use “greedy” evaluation. That is, in connected a sequence of <code>if()</code> statements like the above example, the evaluation stops as soon as one of the <code>if()</code> statements is satisfied. So, in this case, our code reports the wet weather, but says nothing about the cloudy skies, because the evaluations terminated before checking the <code>sky</code> variable.</p>
+<p>Sometimes, we can avoid these kinds of problems by nesting blocks of if/else statements.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>temp <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>percip <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>sky <span class="ot">&lt;-</span> <span class="st">"cloudy"</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>check <span class="ot">&lt;-</span> temp <span class="sc">%in%</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span><span class="sc">:</span><span class="dv">15</span>) <span class="sc">&amp;</span> percip <span class="sc">&lt;</span> <span class="dv">10</span> <span class="sc">&amp;</span> sky <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"clear"</span>, <span class="st">"partly cloudy"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(check) {</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Nice weather today."</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Bad weather today because"</span>)</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (temp <span class="sc">&gt;</span> <span class="dv">15</span>)                             <span class="fu">print</span>(<span class="st">"it's too hot"</span>)</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (percip <span class="sc">&gt;</span> <span class="dv">10</span>)                           <span class="fu">print</span>(<span class="st">"it's too wet"</span>)</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>sky <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"clear"</span>, <span class="st">"partly cloudy"</span>)) <span class="fu">print</span>(<span class="st">"it's too gray"</span>)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Bad weather today because"
+[1] "it's too wet"
+[1] "it's too gray"</code></pre>
 </div>
 </div>
 
@@ -844,18 +948,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../../tutorials/loops/vectorization.html" class="pagination-link" aria-label="Vectorized Functions">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Vectorized Functions</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../../tutorials/functions/index.html" class="pagination-link" aria-label="User Defined Functions">
-        <span class="nav-page-text">User Defined Functions</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

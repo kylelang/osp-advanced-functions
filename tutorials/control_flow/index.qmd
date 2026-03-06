@@ -1,0 +1,7 @@
+---
+title: "Control Flow"
+---
+
+In programmatic data analysis, we often need to change the behavior of our code based on some variable condition. For
+example, when processing a dataset, we may want to do XXX, but only when YYY happens. In these situations, we can
+incorporate programmatic control flow into our code.

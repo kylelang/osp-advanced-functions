@@ -1,0 +1,125 @@
+---
+title: If/Else Blocks
+---
+
+The basic tool for building conditional logic into our scripts is the humble if/else statement. These statements all
+employ the following general structure.
+
+```{r, eval = FALSE}
+if (CONDITION_1) {
+  # Code to execute when condition 1 is true
+} else if (CONDITION_2) {
+  # Code to execute when condition 1 is false but condition 2 is true
+} else {
+  # Code to execute when both condition 1 and condition 2 are false
+}
+```
+
+For example, the following code will print a short message informing us if the value of `x` is even or odd.
+
+```{r}
+x <- 244
+
+if (x %% 2 == 0) {
+  paste(x, "is even.")
+} else {
+  paste(x, "is odd.")
+}
+```
+
+The expression in the parentheses must evaluate to a length-one logical vector. In this example, the expression `x %% 2
+== 0` checks if `x` is even by computing the remainder after dividing `x` by 2 and then checking if this value is equal
+to 0. If `x` is even, this expression will return `TRUE`, otherwise, the expression returns `FALSE`.
+
+We can use any expression that returns a length-one logical vector in an `if()` statement. 
+
+```{r}
+temp <- 20
+percip <- 5
+sky <- "clear"
+
+check <- temp %in% c(-5:15) & percip < 10 & sky %in% c("clear", "partly cloudy")
+if(check) {
+  print("Nice weather today.")
+} else {
+  print("Bad weather today.")
+}
+```
+
+In this example, we parameterize the `if()` statement by checking the status of three variables:
+
+1. `temp`: The temperature
+1. `percip`: Chance of percipitation
+1. `sky`: Description of the sky cover
+
+Our code reports good weather if the temperature is between -5 and 15 degrees, the chance of percipitation is less than
+10%, and the sky is clear or partly cloudy. Otherwise, our code reports bad weather.
+
+We can check more conditions by including `else if()` statements.
+
+```{r}
+temp <- 10
+percip <- 50
+sky <- "cloudy"
+
+if(temp > 15) {
+  print("Too hot")
+} else if (percip > 10) {
+  print("Too wet")
+} else if (!sky %in% c("clear", "partly cloudy")) {
+  print("Too gray")
+} else {
+  print("Nice weather")
+}
+```
+
+This version checks the same three variables, and draws the same conclusion but does so via different logic. Here, we
+check each variable separately. If any variable is out-of-bounds, the code gives a negative report. It's important to
+realize tha if/else statements use "greedy" evaluation. That is, in connected a sequence of `if()` statements like the
+above example, the evaluation stops as soon as one of the `if()` statements is satisfied. So, in this case, our code
+reports the wet weather, but says nothing about the cloudy skies, because the evaluations terminated before checking the
+`sky` variable.
+
+Sometimes, we can avoid these kinds of problems by nesting blocks of if/else statements.
+
+```{r}
+temp <- 10
+percip <- 50
+sky <- "cloudy"
+
+check <- temp %in% c(-5:15) & percip < 10 & sky %in% c("clear", "partly cloudy")
+if(check) {
+  print("Nice weather today.")
+} else {
+  print("Bad weather today because")
+  if (temp > 15)                             print("it's too hot")
+  if (percip > 10)                           print("it's too wet")
+  if (!sky %in% c("clear", "partly cloudy")) print("it's too gray")
+}
+```
+
+## The `ifelse()` Function
+
+The `ifelse()` function implements a single if/else statement in functional form.
+
+```{r}
+result <- ifelse(TRUE, "The condition was true", "The condition was false")
+result
+
+result <- ifelse(FALSE, "The condition was true", "The condition was false")
+result
+
+(x <- runif(1))
+result <- ifelse(x >= 0.5, 1, 0)
+result
+```
+
+The `ifelse()` function is vectorized.
+
+```{r}
+(x <- rnorm(10))
+ifelse(x > 0, "foo", "bar")
+
+(y <- sample(1:5, 10, TRUE))
+ifelse(y %% 2 == 0, paste(y, "is even"), paste(y, "is odd"))
+```

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The for loop – Advanced Functions in R</title>
+<title>Apply Functions – Advanced Functions in R</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -64,8 +64,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../tutorials/loops/conditional.html" rel="next">
-<link href="../../tutorials/loops/index.html" rel="prev">
+<link href="../../tutorials/iteration/vectorization.html" rel="next">
+<link href="../../tutorials/iteration/conditional.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
@@ -404,7 +404,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"options":{"editor-quick-suggestions":"false","out-width":"700px","fig-height":5,"context":"interactive","editor-word-wrap":"true","comment":"","output":"true","message":"true","read-only":"false","warning":"true","fig-width":7,"results":"markup","dpi":72,"fig-cap":"","autorun":"false","classes":"","label":"unnamed-chunk-1","out-height":"","editor-font-scale":"1","editor-max-height":""},"id":1,"code":""}];
+globalThis.qwebrCellDetails = [{"id":1,"options":{"out-width":"700px","comment":"","results":"markup","classes":"","editor-max-height":"","message":"true","editor-word-wrap":"true","read-only":"false","editor-font-scale":"1","fig-width":7,"autorun":"true","output":"true","out-height":"","label":"unnamed-chunk-1","context":"setup","warning":"true","fig-cap":"","editor-quick-suggestions":"false","fig-height":5,"dpi":72},"code":"set.seed(235711)\n\nsleep_hours <- data.frame(\n  id = 1:10,\n  mon = sample(5:10, 10, TRUE),\n  tue = sample(5:10, 10, TRUE),\n  wed = sample(5:10, 10, TRUE),\n  thu = sample(5:10, 10, TRUE),\n  fri = sample(5:10, 10, TRUE),\n  sat = sample(5:10, 10, TRUE),\n  sun = sample(5:10, 10, TRUE)\n  )"},{"id":2,"options":{"out-width":"700px","comment":"","results":"markup","classes":"","editor-max-height":"","message":"true","editor-word-wrap":"true","read-only":"false","editor-font-scale":"1","fig-width":7,"autorun":"false","output":"true","out-height":"","label":"unnamed-chunk-2","context":"interactive","warning":"true","fig-cap":"","editor-quick-suggestions":"false","fig-height":5,"dpi":72},"code":""},{"id":3,"options":{"out-width":"700px","comment":"","results":"markup","classes":"","editor-max-height":"","message":"true","editor-word-wrap":"true","read-only":"false","editor-font-scale":"1","fig-width":7,"autorun":"true","output":"true","out-height":"","label":"unnamed-chunk-3","context":"setup","warning":"true","fig-cap":"","editor-quick-suggestions":"false","fig-height":5,"dpi":72},"code":"pet_names <- list(\n  dogs = c(\"Fido\", \"Rex\", \"Spot\", \"Lassie\", \"Red\"),\n  cats = c(\"Mittens\", \"Fluffy\", \"Devourer of Souls\", \"Boots\"),\n  hamsters = c(\"Reginald\", \"Archibald\", \"Benedict\")\n)"},{"id":4,"options":{"out-width":"700px","comment":"","results":"markup","classes":"","editor-max-height":"","message":"true","editor-word-wrap":"true","read-only":"false","editor-font-scale":"1","fig-width":7,"autorun":"false","output":"true","out-height":"","label":"unnamed-chunk-4","context":"interactive","warning":"true","fig-cap":"","editor-quick-suggestions":"false","fig-height":5,"dpi":72},"code":""}];
 
 </script>
 <script type="module">
@@ -1684,19 +1684,6 @@ div.callout-practice.callout-style-default .callout-icon::before, div.callout-pr
   content: '\f085' !important;
   background-image: none;
 }
-div.callout-resource.callout {
-  border-left-color: orange;
-}
-div.callout-resource.callout-style-default > .callout-header {
-  background-color: rgb(from orange r g b / 13%);
-}
-div.callout-resource .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-resource.callout-style-default .callout-icon::before, div.callout-resource.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 6 Free', FontAwesome;
-  font-style: normal;
-  content: '\f0c1' !important;
-  background-image: none;
-}
 div.callout-reading-advanced.callout {
   border-left-color: red;
 }
@@ -1708,6 +1695,19 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f518' !important;
+  background-image: none;
+}
+div.callout-resource.callout {
+  border-left-color: orange;
+}
+div.callout-resource.callout-style-default > .callout-header {
+  background-color: rgb(from orange r g b / 13%);
+}
+div.callout-resource .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-resource.callout-style-default .callout-icon::before, div.callout-resource.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 6 Free', FontAwesome;
+  font-style: normal;
+  content: '\f0c1' !important;
   background-image: none;
 }
 </style>
@@ -1762,7 +1762,7 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/loops/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../tutorials/loops/for.html">The <code>for</code> loop</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/iteration/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../tutorials/iteration/apply.html">Apply Functions</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -1817,7 +1817,7 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
@@ -1826,32 +1826,49 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link active">
+  <a href="../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -1860,11 +1877,11 @@ div.callout-reading-advanced.callout-style-default .callout-icon::before, div.ca
       <div class="sidebar-item-container"> 
             <a href="../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link">
@@ -2186,9 +2203,9 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 }
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/loops/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../tutorials/loops/for.html">The <code>for</code> loop</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials/iteration/index.html">Loops</a></li><li class="breadcrumb-item"><a href="../../tutorials/iteration/apply.html">Apply Functions</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">The <code>for</code> loop</h1>
+<h1 class="title">Apply Functions</h1>
 </div>
 
 
@@ -2205,82 +2222,73 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </header>
 
 
-<p>Loops let you automate repetitive tasks by running the same block of code several times. Each cycle of repetition is called an iteration, and the variable that changes with each cycle is the loop variable.</p>
-<p>The most common loop in R is the <code>for</code> loop, which runs some pre-defined operations for each element in a given sequence. In a <code>for</code> loop, you define a variable that will take each value of the sequence in turn, and a block of code that tells R what to do with that value. The loop automatically continues until it reaches the end of the sequence and then stops.</p>
-<p>For instance, if you tell R to loop over the numbers from 1 to 5, it will first take 1, run the code you’ve specified, then move to 2, then 3, and so on, until all values have been processed.</p>
+<p>Loops are a flexible and intuitive way to express repetition, but they are rarely the most efficient choice. In Base R, many loop-style workflows can be better implemented via a suitable <em>apply function</em>. The various apply functions let us broadcast univariate operations across the elements of vector-like data objects. Although there are many specialized types of apply function, three version will cover the vast majority of your typical needs.</p>
+<ul>
+<li><code>apply()</code>: general purpose
+<ul>
+<li>Broadcast operations over the elements of an N-dimensional array</li>
+</ul></li>
+<li><code>lapply()</code>: for list-style objects
+<ul>
+<li>Broadcast operations over the elements of a list</li>
+</ul></li>
+<li><code>sapply()</code>: simplified version of <code>lapply()</code>
+<ul>
+<li>Do the same as <code>lapply()</code>, but return the result in the simplest possible format</li>
+</ul></li>
+</ul>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(i)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 1
-[1] 2
-[1] 3
-[1] 4
-[1] 5</code></pre>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(magrittr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate a couple example data objects</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cars10 <span class="ot">&lt;-</span> mtcars[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>l1     <span class="ot">&lt;-</span> mtcars <span class="sc">%$%</span> <span class="fu">list</span>(<span class="at">mpg =</span> mpg, <span class="at">cyl =</span> cyl, <span class="at">wt =</span> wt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</div>
-<p>In this case, <code>i</code> takes the values 1 through 5 in turn, and each value is printed before the loop moves to the next. When the sequence ends, the loop stops automatically.</p>
-<p>You can also use loops to perform calculations on vectors. For example:</p>
+<p>The basic <code>apply()</code> function works on any vector (including lists and data frames), matrix, or array.</p>
+<ul>
+<li>The <code>X</code> argument specifies the input data.</li>
+<li>The <code>FUN</code> argument specifies the function to be broadcast across the elements of <code>X</code>.</li>
+<li>The <code>MARGIN</code> argument specifies how the data object should be sliced to apportion input data for <code>FUN</code>.
+<ul>
+<li><code>MARGIN = 1</code>: Apply across rows; The input to <code>FUN</code> will be one <em>row</em> from <code>X</code></li>
+<li><code>MARGIN = 2</code>: Apply across columns; The input to <code>FUN</code> will be one <em>column</em> from <code>X</code></li>
+<li><code>MARGIN = 1:2</code>: Apply across rows and columns; The input to <code>FUN</code> will be one individual cell from <code>X</code> (assuming <code>X</code> is two-dimensional).</li>
+</ul></li>
+</ul>
+<p>The object returned from an <code>apply()</code> call will be an N-dimensional array such as a vector or matrix.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (val <span class="cf">in</span> x) {</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(val<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the maximum value in each row of 'x'</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(<span class="at">X =</span> cars10, <span class="at">MARGIN =</span> <span class="dv">1</span>, <span class="at">FUN =</span> max)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4
-[1] 16
-[1] 36
-[1] 64</code></pre>
+<pre><code>        Mazda RX4     Mazda RX4 Wag        Datsun 710    Hornet 4 Drive 
+            160.0             160.0             108.0             258.0 
+Hornet Sportabout           Valiant        Duster 360         Merc 240D 
+            360.0             225.0             360.0             146.7 
+         Merc 230          Merc 280 
+            140.8             167.6 </code></pre>
 </div>
-</div>
-<p>Here, <code>val</code> represents each element of <code>x</code>, and the loop prints its square.</p>
-<p>If you want to store the results rather than print them, you can define a container and fill it step by step:</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="dv">5</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  results[i] <span class="ot">&lt;-</span> i<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the mean of each column in 'x'</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(cars10, <span class="dv">2</span>, mean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  1  4  9 16 25</code></pre>
+<pre><code>    mpg     cyl    disp      hp    drat 
+ 20.370   5.800 208.610 122.800   3.538 </code></pre>
 </div>
-</div>
-<p>Predefine an object—like <code>numeric(5)</code> in this example—is a good habit, because it tells R in advance how much space it will need, which makes loops run faster, and will also gives as an immediate error if something doesn’t as expected.</p>
-<p>Loops can also iterate over the columns of a data frame, allowing you to perform the same operation on several variables:</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">a =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">b =</span> <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">c =</span> <span class="dv">7</span><span class="sc">:</span><span class="dv">9</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (col <span class="cf">in</span> <span class="fu">names</span>(df)) {</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">mean</span>(df[[col]]))</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the square root of every cell in 'x'</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(cars10, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, sqrt)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2
-[1] 5
-[1] 8</code></pre>
+<pre><code>                       mpg      cyl     disp        hp     drat
+Mazda RX4         4.582576 2.449490 12.64911 10.488088 1.974842
+Mazda RX4 Wag     4.582576 2.449490 12.64911 10.488088 1.974842
+Datsun 710        4.774935 2.000000 10.39230  9.643651 1.962142
+Hornet 4 Drive    4.626013 2.449490 16.06238 10.488088 1.754993
+Hornet Sportabout 4.324350 2.828427 18.97367 13.228757 1.774824
+Valiant           4.254409 2.449490 15.00000 10.246951 1.661325
+Duster 360        3.781534 2.828427 18.97367 15.652476 1.791647
+Merc 240D         4.939636 2.000000 12.11198  7.874008 1.920937
+Merc 230          4.774935 2.000000 11.86592  9.746794 1.979899
+Merc 280          4.381780 2.449490 12.94604 11.090537 1.979899</code></pre>
 </div>
 </div>
-<p>Here, the loop goes through each column name in <code>df</code>, extracts the corresponding data, and prints its mean. This pattern is particularly useful when you need to apply the same kind of calculation across multiple variables without writing separate commands for each.</p>
-<p>Loops can also be nested, meaning one loop runs inside another. This is useful when you need to repeat an operation across multiple dimensions — for example, computing a value for every combination of two variables or processing a table row by row and column by column. In a nested loop, the inner loop completes all its iterations for each single step of the outer loop.</p>
-<p>Here’s a simple example that prints all possible pairs of values between 1 and 3:</p>
-<div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"i ="</span>, i, <span class="st">", j ="</span>, j, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>i = 1 , j = 1 
-i = 1 , j = 2 
-i = 1 , j = 3 
-i = 2 , j = 1 
-i = 2 , j = 2 
-i = 2 , j = 3 
-i = 3 , j = 1 
-i = 3 , j = 2 
-i = 3 , j = 3 </code></pre>
-</div>
-</div>
-<p>The outer loop runs for each value of <code>i</code>, and for each of those, the inner loop runs through all values of <code>j</code>. The result is a complete grid of combinations between the two numbers.</p>
 <div class="callout callout-style-default callout-practice callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2291,47 +2299,169 @@ Practice
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Write a for loop that print all the possible combination between the numbers 1 to 5 and if the sum of the two numbers is even or odd.</p>
+<p>Consider the following data frame. This dataset contains the results of a hypothetical sleep study for which ten participants had their sleep monitored for one week. This data frame gives the number of hours that each participant slept in each night of the study period.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sleep_hours</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   id mon tue wed thu fri sat sun
+1   1   6   6   6   7   7  10   8
+2   2  10   8   9   7   5  10   6
+3   3   9   6   7   6   6   9   7
+4   4  10   7   7   8   5  10   6
+5   5  10   8   6   9   6   9   8
+6   6   7  10   5   6   8   5   6
+7   7   5   9   9   9   5   5   6
+8   8   8   8   5  10   7  10   7
+9   9   6  10   8   8   6   5   9
+10 10   6   5  10   8   9   9   8</code></pre>
+</div>
+</div>
+<p>Use the <code>apply()</code> function to count the number of days that each person slept 8 or more hours during the study.</p>
+<ul>
+<li>Do all the calculations with a single command</li>
+</ul>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true"><i class="fa-solid fa-code" aria-label="code"></i> Interactive Editor</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i> Hint</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false"><i class="fa-solid fa-circle-check" aria-label="circle-check"></i> Solution</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true"><i class="fa-solid fa-code" aria-label="code"></i> Interactive Editor</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false"><i class="fa-solid fa-circle-check" aria-label="circle-check"></i> Solution</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="qwebr-insertion-location-1"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div id="qwebr-insertion-location-2"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>In R the function <code>%%</code> gives the remainder of a division.</p>
-</div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    sum_ij <span class="ot">&lt;-</span> i <span class="sc">+</span> j</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (sum_ij <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>      parity <span class="ot">&lt;-</span> <span class="st">"even"</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>      parity <span class="ot">&lt;-</span> <span class="st">"odd"</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"i ="</span>, i, <span class="st">", j ="</span>, j, <span class="st">"sum is"</span>, parity, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(sleep_hours, <span class="dv">1</span>, <span class="cf">function</span>(x) <span class="fu">sum</span>(x <span class="sc">&gt;=</span> <span class="dv">8</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>i = 1 , j = 1 sum is even 
-i = 1 , j = 2 sum is odd 
-i = 1 , j = 3 sum is even 
-i = 1 , j = 4 sum is odd 
-i = 2 , j = 1 sum is odd 
-i = 2 , j = 2 sum is even 
-i = 2 , j = 3 sum is odd 
-i = 2 , j = 4 sum is even 
-i = 3 , j = 1 sum is even 
-i = 3 , j = 2 sum is odd 
-i = 3 , j = 3 sum is even 
-i = 3 , j = 4 sum is odd 
-i = 4 , j = 1 sum is odd 
-i = 4 , j = 2 sum is even 
-i = 4 , j = 3 sum is odd 
-i = 4 , j = 4 sum is even </code></pre>
+<pre><code> [1] 2 4 2 3 5 2 3 5 5 6</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The <code>lapply()</code> function is designed specifically for list-style objects. The <code>X</code> and <code>FUN</code> arguments are the same as they were in <code>apply()</code>, but there is no <code>MARGIN</code> argument in <code>lapply()</code> because lists can only have one dimension. The other difference from <code>apply()</code> is the type of the object returned. An <code>lapply()</code> call will always return a list.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the standard deviation of each entry in `X`</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(<span class="at">X =</span> l1, <span class="at">FUN =</span> sd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mpg
+[1] 6.026948
+
+$cyl
+[1] 1.785922
+
+$wt
+[1] 0.9784574</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the range for each entry in `X`</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(l1, range)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mpg
+[1] 10.4 33.9
+
+$cyl
+[1] 4 8
+
+$wt
+[1] 1.513 5.424</code></pre>
+</div>
+</div>
+<p>Since data frames are implemented as lists of vectors, we can also use <code>lapply()</code> to broadcast operations across the columns of a data frame.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the variance of each column in the `cars10` dataset</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(cars10, var)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$mpg
+[1] 8.451222
+
+$cyl
+[1] 2.177778
+
+$disp
+[1] 8167.441
+
+$hp
+[1] 2647.067
+
+$drat
+[1] 0.1941733</code></pre>
+</div>
+</div>
+<p>The <code>sapply()</code> function is identical to the <code>lapply()</code> function except in the formatting of the output.</p>
+<ul>
+<li><code>lapply()</code> always returns a list.</li>
+<li><code>sapply()</code> will simplify the output object into an array (e.g., vector, matrix), if possible.</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the SD of each entry in 'l1', and return the result as a vector</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(l1, sd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      mpg       cyl        wt 
+6.0269481 1.7859216 0.9784574 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the range of each entry in 'l1', and return the result as a matrix</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(l1, range)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      mpg cyl    wt
+[1,] 10.4   4 1.513
+[2,] 33.9   8 5.424</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute the variance of each column in 'cars10', and return the result as a vector</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(cars10, var)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         mpg          cyl         disp           hp         drat 
+   8.4512222    2.1777778 8167.4410000 2647.0666667    0.1941733 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-practice callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Practice
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use an appropriate apply function to convert each pet’s name in the <code>pet_names</code> list to lower case.</p>
+<ul>
+<li>Do all the conversions with a single command</li>
+<li>Return the resulting object as a list</li>
+</ul>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pet_names <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dogs =</span> <span class="fu">c</span>(<span class="st">"Fido"</span>, <span class="st">"Rex"</span>, <span class="st">"Spot"</span>, <span class="st">"Lassie"</span>, <span class="st">"Red"</span>),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">cats =</span> <span class="fu">c</span>(<span class="st">"Mittens"</span>, <span class="st">"Fluffy"</span>, <span class="st">"Devourer of Souls"</span>, <span class="st">"Boots"</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">birds =</span> <span class="fu">c</span>(<span class="st">"Polly"</span>, <span class="st">"Tweety"</span>, <span class="st">"Jay"</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true"><i class="fa-solid fa-code" aria-label="code"></i> Interactive Editor</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false"><i class="fa-solid fa-lightbulb" aria-label="lightbulb"></i> Hint</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false"><i class="fa-solid fa-circle-check" aria-label="circle-check"></i> Solution</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div id="qwebr-insertion-location-3"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+<div id="qwebr-insertion-location-4"></div>
+<noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<p>You can use the <code>tolower()</code> function to convert all the elements of a character vector to lower case.</p>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lapply</span>(pet_names, tolower)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$dogs
+[1] "fido"   "rex"    "spot"   "lassie" "red"   
+
+$cats
+[1] "mittens"           "fluffy"            "devourer of souls"
+[4] "boots"            
+
+$birds
+[1] "polly"  "tweety" "jay"   </code></pre>
 </div>
 </div>
 </div>
@@ -2772,13 +2902,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../tutorials/loops/index.html" class="pagination-link" aria-label="Loops">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Loops</span>
+      <a href="../../tutorials/iteration/conditional.html" class="pagination-link" aria-label="Conditional Loops">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Conditional Loops</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../tutorials/loops/conditional.html" class="pagination-link" aria-label="Conditional Loops">
-        <span class="nav-page-text">Conditional Loops</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../tutorials/iteration/vectorization.html" class="pagination-link" aria-label="Vectorized Functions">
+        <span class="nav-page-text">Vectorized Functions</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -38,15 +38,19 @@ website:
         - href: tutorials/pipes/diff_pipes.qmd
         - href: quizzes/pipes/index.qmd
           text: "Knowledge Quiz"
-      - section: tutorials/loops/index.qmd
+      - section: tutorials/iteration/index.qmd
         text: "Loops"
         contents:
-          - href: tutorials/loops/for.qmd
-          - href: tutorials/loops/conditional.qmd
-          - href: tutorials/loops/apply.qmd
-          - href: tutorials/loops/vectorization.qmd
-          - href: quizzes/loops/index.qmd
+          - href: tutorials/iteration/for.qmd
+          - href: tutorials/iteration/conditional.qmd
+          - href: tutorials/iteration/apply.qmd
+          - href: tutorials/iteration/vectorization.qmd
+          - href: quizzes/iteration/index.qmd
             text: "Knowledge Quiz"
+      - section: tutorials/control_flow/index.qmd
+        text: "Control Flow"
+        contents:
+          - href: tutorials/control_flow/if_else.qmd
       - section: tutorials/functions/index.qmd
         text: "User Defined Functions"
         contents:

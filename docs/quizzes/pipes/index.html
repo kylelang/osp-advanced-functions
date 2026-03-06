@@ -30,7 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../tutorials/loops/index.html" rel="next">
+<link href="../../tutorials/iteration/index.html" rel="next">
 <link href="../../tutorials/pipes/diff_pipes.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -370,7 +370,7 @@ globalThis.qwebrCustomizedWebROptions = {
 };
 
 // Store cell data
-globalThis.qwebrCellDetails = [{"id":1,"code":"library(psychTools)\ndata(\"bfi\", package = \"psychTools\")\nlibrary(dplyr) # load dplyr package\nlibrary(psych) # load psych package\nnames(bfi.keys) <- c(\"agree\", \"consc\", \"extra\", \"neuro\", \"open\")\ntmp <- scoreItems(keys = bfi.keys, items = bfi, impute = \"none\")\nbfi <- data.frame(bfi, as.data.frame(tmp$scores)) %>%\n     mutate(\n        gender = factor(gender, labels = c(\"male\", \"female\")),\n        agree_z = (agree - mean(agree, na.rm = TRUE)) / sd(agree, na.rm = TRUE),\n        consc_z = (consc - mean(consc, na.rm = TRUE)) / sd(consc, na.rm = TRUE),\n        extra_z = (extra - mean(extra, na.rm = TRUE)) / sd(extra, na.rm = TRUE),\n        neuro_z = (neuro - mean(neuro, na.rm = TRUE)) / sd(neuro, na.rm = TRUE),\n        open_z  = (open  - mean(open,  na.rm = TRUE)) / sd(open,  na.rm = TRUE),\n        gm = case_when(\n                  age < 18 & gender == \"male\"   ~ \"boy\",\n                  age < 18 & gender == \"female\" ~ \"girl\",\n                  age >= 18 & gender == \"male\"  ~ \"man\",\n                  age >= 18 & gender == \"female\"~ \"woman\",\n                  TRUE ~ NA_character_),\n        gm = as.factor(gm),\n        ) %>%\n        rename(ed = education,\n               gen = gender) %>%\n        rename_with(.fn = tolower, .cols = matches(\"\\\\d$\"))","options":{"output":"true","editor-quick-suggestions":"false","editor-word-wrap":"true","editor-max-height":"","editor-font-scale":"1","classes":"","read-only":"false","autorun":"true","results":"markup","message":"true","fig-height":5,"out-width":"700px","dpi":72,"warning":"true","fig-cap":"","comment":"","out-height":"","label":"unnamed-chunk-1","fig-width":7,"context":"setup"}},{"id":2,"code":"","options":{"output":"true","editor-quick-suggestions":"false","editor-word-wrap":"true","editor-max-height":"","editor-font-scale":"1","classes":"","read-only":"false","autorun":"false","results":"markup","message":"true","fig-height":5,"out-width":"700px","dpi":72,"warning":"true","fig-cap":"","comment":"","out-height":"","label":"unnamed-chunk-2","fig-width":7,"context":"interactive"}}];
+globalThis.qwebrCellDetails = [{"options":{"dpi":72,"autorun":"true","results":"markup","read-only":"false","editor-quick-suggestions":"false","editor-font-scale":"1","editor-max-height":"","label":"unnamed-chunk-1","fig-width":7,"message":"true","comment":"","warning":"true","out-height":"","classes":"","out-width":"700px","fig-cap":"","context":"setup","fig-height":5,"output":"true","editor-word-wrap":"true"},"id":1,"code":"library(psychTools)\ndata(\"bfi\", package = \"psychTools\")\nlibrary(dplyr) # load dplyr package\nlibrary(psych) # load psych package\nnames(bfi.keys) <- c(\"agree\", \"consc\", \"extra\", \"neuro\", \"open\")\ntmp <- scoreItems(keys = bfi.keys, items = bfi, impute = \"none\")\nbfi <- data.frame(bfi, as.data.frame(tmp$scores)) %>%\n     mutate(\n        gender = factor(gender, labels = c(\"male\", \"female\")),\n        agree_z = (agree - mean(agree, na.rm = TRUE)) / sd(agree, na.rm = TRUE),\n        consc_z = (consc - mean(consc, na.rm = TRUE)) / sd(consc, na.rm = TRUE),\n        extra_z = (extra - mean(extra, na.rm = TRUE)) / sd(extra, na.rm = TRUE),\n        neuro_z = (neuro - mean(neuro, na.rm = TRUE)) / sd(neuro, na.rm = TRUE),\n        open_z  = (open  - mean(open,  na.rm = TRUE)) / sd(open,  na.rm = TRUE),\n        gm = case_when(\n                  age < 18 & gender == \"male\"   ~ \"boy\",\n                  age < 18 & gender == \"female\" ~ \"girl\",\n                  age >= 18 & gender == \"male\"  ~ \"man\",\n                  age >= 18 & gender == \"female\"~ \"woman\",\n                  TRUE ~ NA_character_),\n        gm = as.factor(gm),\n        ) %>%\n        rename(ed = education,\n               gen = gender) %>%\n        rename_with(.fn = tolower, .cols = matches(\"\\\\d$\"))"},{"options":{"dpi":72,"autorun":"false","results":"markup","read-only":"false","editor-quick-suggestions":"false","editor-font-scale":"1","editor-max-height":"","label":"unnamed-chunk-2","fig-width":7,"message":"true","comment":"","warning":"true","out-height":"","classes":"","out-width":"700px","fig-cap":"","context":"interactive","fig-height":5,"output":"true","editor-word-wrap":"true"},"id":2,"code":""}];
 
 </script>
 <script type="module">
@@ -1783,7 +1783,7 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
@@ -1792,32 +1792,49 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -1826,11 +1843,11 @@ div.callout-resource.callout-style-default .callout-icon::before, div.callout-re
       <div class="sidebar-item-container"> 
             <a href="../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link">
@@ -2193,41 +2210,41 @@ Note
 <div class="webex-question">
 <div class="webex-check webex-box">
 <p>Which command correctly uses pipes to compute the mean of the variable <code>age</code> in <code>bfi</code>?</p>
-<div id="webex-9b1f4a3d17726b752ece464ffdc88fc0" class="webex-checkboxgroup" data-answer="YlIdVhhQH1QdB2o=">
-<label><input type="checkbox" autocomplete="off" name="9b1f4a3d17726b752ece464ffdc88fc0"><span><code>bfi %&gt;% mean(age, .)</code></span></label><label><input type="checkbox" autocomplete="off" name="9b1f4a3d17726b752ece464ffdc88fc0"><span><code>mean() %&gt;% bfi$age</code></span></label><label><input type="checkbox" autocomplete="off" name="9b1f4a3d17726b752ece464ffdc88fc0"><span><code>bfi$age %&gt;% mean()</code></span></label><label><input type="checkbox" autocomplete="off" name="9b1f4a3d17726b752ece464ffdc88fc0"><span><code>bfi %&gt;% mean()$age</code></span></label><label><input type="checkbox" autocomplete="off" name="9b1f4a3d17726b752ece464ffdc88fc0"><span><code>mean(bfi$age) %&gt;% ()</code></span></label>
+<div id="webex-912cde3ff99ca1eeead67776ccbeae5c" class="webex-checkboxgroup" data-answer="YgAeU0hUH1dKCWQ=">
+<label><input type="checkbox" autocomplete="off" name="912cde3ff99ca1eeead67776ccbeae5c"><span><code>bfi %$% mean(age)</code></span></label><label><input type="checkbox" autocomplete="off" name="912cde3ff99ca1eeead67776ccbeae5c"><span><code>bfi %&gt;% mean(age)</code></span></label><label><input type="checkbox" autocomplete="off" name="912cde3ff99ca1eeead67776ccbeae5c"><span><code>bfi$age |&gt; mean()</code></span></label><label><input type="checkbox" autocomplete="off" name="912cde3ff99ca1eeead67776ccbeae5c"><span><code>bfi$age %&gt;% mean()</code></span></label><label><input type="checkbox" autocomplete="off" name="912cde3ff99ca1eeead67776ccbeae5c"><span><code>bfi %&gt;% mean(age, .)</code></span></label>
 </div>
 </div>
 <div class="webex-solution">
 <ul>
-<li>FALSE: This command incorrectly attempts to compute the mean of <code>age</code> by passing <code>age</code> as an argument to <code>mean()</code> without extracting it from <code>bfi</code>.</li>
-<li>NA</li>
+<li>TRUE: This command correctly uses the magrittr pipe operator <code>%$%</code> to expose the columns of <code>bfi</code> and then computes the mean of <code>age</code>.</li>
+<li>FALSE: This command incorrectly attempts to compute the mean of <code>age</code> directly on the <code>bfi</code> data frame without extracting the <code>age</code> variable first.</li>
+<li>TRUE: This command correctly uses the base R pipe operator <code>|&gt;</code> to pass <code>bfi$age</code> to the <code>mean()</code> function.</li>
 <li>TRUE: This command correctly uses the pipe operator <code>%&gt;%</code> to pass <code>bfi$age</code> to the <code>mean()</code> function.</li>
-<li>FALSE: This command incorrectly attempts to access <code>age</code> from the result of <code>mean()</code> called on <code>bfi</code>.</li>
-<li>FALSE: This command incorrectly attempts to pipe the result of <code>mean(bfi$age)</code> into an empty function call <code>()</code>.</li>
+<li>FALSE: This command incorrectly attempts to compute the mean of <code>age</code> by passing <code>age</code> as an argument to <code>mean()</code> without extracting it from <code>bfi</code>.</li>
 </ul>
 </div>
 </div>
 <div class="webex-question">
 <div class="webex-check webex-box">
 <p>Which use of the placeholder <code>.</code> is valid when the data are not the first argument?</p>
-<div id="webex-5f9855a734dab6e5fd5f7c59728f58bd" class="webex-radiogroup" data-answer="blYVCBkFTQYfBDk=">
-<label><input type="radio" autocomplete="off" name="5f9855a734dab6e5fd5f7c59728f58bd"><span><code>lm(data = bfi, extra ~ age) %&gt;% .</code></span></label><label><input type="radio" autocomplete="off" name="5f9855a734dab6e5fd5f7c59728f58bd"><span><code>bfi |&gt; lm(extra ~ age, data = .)</code></span></label><label><input type="radio" autocomplete="off" name="5f9855a734dab6e5fd5f7c59728f58bd"><span><code>bfi %&gt;% .(extra ~ age)</code></span></label><label><input type="radio" autocomplete="off" name="5f9855a734dab6e5fd5f7c59728f58bd"><span><code>bfi %&gt;% lm(extra ~ age, data = .)</code></span></label><label><input type="radio" autocomplete="off" name="5f9855a734dab6e5fd5f7c59728f58bd"><span><code>bfi %&gt;% lm(extra ~ age)</code></span></label>
+<div id="webex-2140025636681950ad5ce018cbd2d732" class="webex-radiogroup" data-answer="aQEYABwCGQcfBms=">
+<label><input type="radio" autocomplete="off" name="2140025636681950ad5ce018cbd2d732"><span><code>bfi |&gt; lm(extra ~ age, data = .)</code></span></label><label><input type="radio" autocomplete="off" name="2140025636681950ad5ce018cbd2d732"><span><code>bfi %&gt;% .(extra ~ age)</code></span></label><label><input type="radio" autocomplete="off" name="2140025636681950ad5ce018cbd2d732"><span><code>bfi %&gt;% lm(., extra ~ age)</code></span></label><label><input type="radio" autocomplete="off" name="2140025636681950ad5ce018cbd2d732"><span><code>bfi %&gt;% lm(extra ~ age, .)</code></span></label><label><input type="radio" autocomplete="off" name="2140025636681950ad5ce018cbd2d732"><span><code>lm(extra ~ age, data = .) %&gt;% bfi</code></span></label>
 </div>
 </div>
 <div class="webex-solution">
 <ul>
-<li>FALSE: The placeholder is incorrectly used after the function call.</li>
 <li>FALSE: This use of the placeholder is the correct syntax for passing the data argument in a pipe, but it will not work with the base R pipe operator.</li>
 <li>FALSE: The placeholder is incorrectly used as a function.</li>
-<li>TRUE: This use of the placeholder is the correct for passing the data argument in a pipe.</li>
-<li>FALSE: The placeholder is not used; the data argument is missing.</li>
+<li>FALSE: The placeholder is incorrectly used as the first argument.</li>
+<li>TRUE: This use of the placeholder is the correct syntax for passing the data argument in a pipe.</li>
+<li>FALSE: The placeholder is incorrectly used after the pipe operator.</li>
 </ul>
 </div>
 </div>
 <div class="webex-question">
 <div class="webex-check webex-box">
 <p>Using <code>%&gt;%</code>, write (in one line) how you would compute the squared variance of the column <code>bmi</code> inside <code>health</code>, assuming <code>bmi</code> exists.</p>
-<p><input class="webex-solveme" id="webex-38f70fbcc69eaac9ae344b5fcb6568ab" size="30" data-answer="aBoOUlEKFgtDEwdAQREWVQ1NUVldSxVDXUcWQ1dKSUsRZQ=="></p>
+<p><input class="webex-solveme" id="webex-db00207f6d9c2986cba2a9f0753e2b8c" size="30" data-answer="P0BYVVNcQw4WQQdGEklNWg9KA18IEEYVCRATE1MQEEpGPw=="></p>
 </div>
 <div class="webex-solution">
 <p>The correct code is <code>health$bmi %&gt;% var() %&gt;% sqrt()</code>.</p>
@@ -2241,7 +2258,7 @@ Note
 <div id="qwebr-insertion-location-2"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Round your answer to two decimal places.</p>
-<p><input class="webex-solveme nospaces" id="webex-f2aa29b299c6d2618fa46873949dcc5f" data-tol="0.01" size="20" data-answer="PRBVTwoNQG8="></p>
+<p><input class="webex-solveme nospaces" id="webex-f2131edde8913abc43439c96fad9d464" data-tol="0.01" size="20" data-answer="PRAFHQlRRjk="></p>
 </div>
 <div class="webex-solution">
 <p>The correct pipeline code to calculate the mean of the <code>agree</code> variable for participants older than 30 years is:</p>
@@ -2688,7 +2705,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../tutorials/loops/index.html" class="pagination-link" aria-label="Loops">
+      <a href="../../tutorials/iteration/index.html" class="pagination-link" aria-label="Loops">
         <span class="nav-page-text">Loops</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>

@@ -16,8 +16,9 @@ connect multiple operations together into clear, efficient workflows. Each tutor
 knowledge quiz.
 
 1. [Pipes](/tutorials/pipes/index.qmd)
-2. [Loops](/tutorials/loops/index.qmd)
-3. [User-Defined Functions](/tutorials/functions/index.qmd)
+1. [Iteration](/tutorials/iteration/index.qmd)
+1. [Control Flow](/tutorials/control_flow/index.qmd)
+1. [User-Defined Functions](/tutorials/functions/index.qmd)
 
 Each tutorial will comprise a series of interactive lessons with practice problems embedded throughout. Each tutorial
 section will conclude with a short knowledge quiz.
@@ -29,20 +30,20 @@ After completing this module, you will be able to:
 ### Pipes
 
 1. Understand how the `%>%` and `|>` pipe operators work.
-2. Build readable, multi-step pipelines that chain together data transformations.
-3. Use placeholders and the exposition pipe `%$%` for more flexible function composition.
+1. Build readable, multi-step pipelines that chain together data transformations.
+1. Use placeholders and the exposition pipe `%$%` for more flexible function composition.
 
 ### Loops
 
 1. Use `for` loops to iterate across elements of vectors or data frames.
-2. Write conditional loops (`while` and `repeat`) and control flow with `break` and `next`.
-3. Recognize when vectorized operations are a more efficient alternative to looping.
+1. Write conditional loops (`while` and `repeat`) and control flow with `break` and `next`.
+1. Recognize when vectorized operations are a more efficient alternative to looping.
 
 ### User-defined Functions
 
 1. Write your own functions to automate repetitive tasks and simplify code.
-2. Use arguments and default values effectively.
-3. Apply conditional logic and return values to control function output.
+1. Use arguments and default values effectively.
+1. Apply conditional logic and return values to control function output.
 
 Click the button below to get started with the first tutorial.
 

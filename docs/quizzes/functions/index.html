@@ -71,6 +71,19 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
+div.callout-reading-advanced.callout {
+  border-left-color: red;
+}
+div.callout-reading-advanced.callout-style-default > .callout-header {
+  background-color: rgb(from red r g b / 13%);
+}
+div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
+div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 6 Free', FontAwesome;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
 div.callout-resource.callout {
   border-left-color: orange;
 }
@@ -95,19 +108,6 @@ div.callout-practice.callout-style-default .callout-icon::before, div.callout-pr
   font-family: 'Font Awesome 6 Free', FontAwesome;
   font-style: normal;
   content: '\f085' !important;
-  background-image: none;
-}
-div.callout-reading-advanced.callout {
-  border-left-color: red;
-}
-div.callout-reading-advanced.callout-style-default > .callout-header {
-  background-color: rgb(from red r g b / 13%);
-}
-div.callout-reading-advanced .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewbox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path></svg>');}
-div.callout-reading-advanced.callout-style-default .callout-icon::before, div.callout-reading-advanced.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 6 Free', FontAwesome;
-  font-style: normal;
-  content: '\f518' !important;
   background-image: none;
 }
 div.callout-reading.callout {
@@ -230,7 +230,7 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../../tutorials/loops/index.html" class="sidebar-item-text sidebar-link">
+            <a href="../../tutorials/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Loops</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
@@ -239,32 +239,49 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/for.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/for.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">The <code>for</code> loop</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/conditional.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/conditional.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Conditional Loops</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/apply.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/apply.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Apply Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../tutorials/loops/vectorization.html" class="sidebar-item-text sidebar-link">
+  <a href="../../tutorials/iteration/vectorization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Vectorized Functions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../quizzes/loops/index.html" class="sidebar-item-text sidebar-link">
+  <a href="../../quizzes/iteration/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Knowledge Quiz</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../tutorials/control_flow/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Control Flow</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/control_flow/if_else.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">If/Else Blocks</span></a>
   </div>
 </li>
       </ul>
@@ -273,11 +290,11 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
       <div class="sidebar-item-container"> 
             <a href="../../tutorials/functions/index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">User Defined Functions</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../tutorials/functions/write_fun.html" class="sidebar-item-text sidebar-link">
@@ -356,15 +373,15 @@ Note
 <div class="webex-question">
 <div class="webex-check webex-box">
 <p>Which function definition includes a default argument?</p>
-<div id="webex-bafa00b19dbcb76b4a5fb233e2cd234b" class="webex-radiogroup" data-answer="OVFKURwBTgEVVD8=">
-<label><input type="radio" autocomplete="off" name="bafa00b19dbcb76b4a5fb233e2cd234b"><span><code>f &lt;- function(NA) return()</code></span></label><label><input type="radio" autocomplete="off" name="bafa00b19dbcb76b4a5fb233e2cd234b"><span><code>f &lt;- function(x = 3) { x^2 }</code></span></label><label><input type="radio" autocomplete="off" name="bafa00b19dbcb76b4a5fb233e2cd234b"><span><code>f &lt;- function(x) x + y</code></span></label><label><input type="radio" autocomplete="off" name="bafa00b19dbcb76b4a5fb233e2cd234b"><span><code>f &lt;- function(x &lt;- 3) x</code></span></label><label><input type="radio" autocomplete="off" name="bafa00b19dbcb76b4a5fb233e2cd234b"><span><code>f &lt;- function(x + 1) { x }</code></span></label>
+<div id="webex-782a4f8ee2bfccdd039d46d6a2a52400" class="webex-radiogroup" data-answer="bAgeUBhWFFVJAj8=">
+<label><input type="radio" autocomplete="off" name="782a4f8ee2bfccdd039d46d6a2a52400"><span><code>f &lt;- function(x &lt;- 3) x</code></span></label><label><input type="radio" autocomplete="off" name="782a4f8ee2bfccdd039d46d6a2a52400"><span><code>f &lt;- function(x) x + y</code></span></label><label><input type="radio" autocomplete="off" name="782a4f8ee2bfccdd039d46d6a2a52400"><span><code>f &lt;- function() { x }</code></span></label><label><input type="radio" autocomplete="off" name="782a4f8ee2bfccdd039d46d6a2a52400"><span><code>f &lt;- function(default = ) { x }</code></span></label><label><input type="radio" autocomplete="off" name="782a4f8ee2bfccdd039d46d6a2a52400"><span><code>f &lt;- function(x -&gt; 3) { x^2 }</code></span></label>
 </div>
 </div>
 <div class="webex-solution">
 <ul>
 <li>FALSE: This is not a valid function definition.</li>
-<li>TRUE: The <code>x</code> argument has a default value of <code>3</code>.</li>
 <li>FALSE: The <code>x</code> argument has no default value.</li>
+<li>FALSE: The function has no arguments.</li>
 <li>FALSE: This is not a valid function definition.</li>
 <li>FALSE: This is not a valid function definition.</li>
 </ul>
@@ -373,17 +390,17 @@ Note
 <div class="webex-question">
 <div class="webex-check webex-box">
 <p>Which function correctly squares each element of a vector <code>v</code>?</p>
-<div id="webex-1e572b45f1c53f5bcb68d6f7d73ac90c" class="webex-radiogroup" data-answer="alUZBh5SGAVKAT4=">
-<label><input type="radio" autocomplete="off" name="1e572b45f1c53f5bcb68d6f7d73ac90c"><span><code>square &lt;- function(v) return(v)^2</code></span></label><label><input type="radio" autocomplete="off" name="1e572b45f1c53f5bcb68d6f7d73ac90c"><span><code>square &lt;- function(v) v^2</code></span></label><label><input type="radio" autocomplete="off" name="1e572b45f1c53f5bcb68d6f7d73ac90c"><span><code>square &lt;- function(v) c(v, v)</code></span></label><label><input type="radio" autocomplete="off" name="1e572b45f1c53f5bcb68d6f7d73ac90c"><span><code>square &lt;- function() v^2</code></span></label><label><input type="radio" autocomplete="off" name="1e572b45f1c53f5bcb68d6f7d73ac90c"><span><code>square &lt;- function(v) mean(v^2)</code></span></label>
+<div id="webex-7eee7a80c24baf521b3220b5c2c420bb" class="webex-radiogroup" data-answer="bFVJVRtQFABPAmk=">
+<label><input type="radio" autocomplete="off" name="7eee7a80c24baf521b3220b5c2c420bb"><span><code>square(v) &lt;- function() v^2</code></span></label><label><input type="radio" autocomplete="off" name="7eee7a80c24baf521b3220b5c2c420bb"><span><code>square &lt;- function(v) c(v, v)</code></span></label><label><input type="radio" autocomplete="off" name="7eee7a80c24baf521b3220b5c2c420bb"><span><code>square &lt;- function(v) v^2</code></span></label><label><input type="radio" autocomplete="off" name="7eee7a80c24baf521b3220b5c2c420bb"><span><code>square &lt;- function(v) for (i in v) i^2</code></span></label><label><input type="radio" autocomplete="off" name="7eee7a80c24baf521b3220b5c2c420bb"><span><code>square &lt;- function(v) { for(i in v) print(i^2) }</code></span></label>
 </div>
 </div>
 <div class="webex-solution">
 <ul>
-<li>FALSE: The <code>return</code> statement is misused; it should return the squared vector directly.</li>
-<li>TRUE: This function correctly squares each element of vector <code>v</code>.</li>
+<li>FALSE: The argument assignment is incorrect; it should be <code>function(v)</code>.</li>
 <li>FALSE: This function concatenates the vector with itself instead of squaring its elements.</li>
-<li>FALSE: The function lacks an argument to accept the vector <code>v</code>.</li>
-<li>FALSE: This function returns the mean of squared elements, not the squared vector.</li>
+<li>TRUE: This function correctly squares each element of vector <code>v</code>.</li>
+<li>FALSE: This function does not return a vector; it only iterates through elements without storing results.</li>
+<li>FALSE: This function prints squared values but does not return a vector of squared elements.</li>
 </ul>
 </div>
 </div>
@@ -393,7 +410,7 @@ Note
 <div class="cell" data-layout-align="center">
 <p><code>{. .cell-code} cube &lt;- function(x) {   print(x^3) }</code></p>
 </div>
-<p><input class="webex-solveme" id="webex-93f0620f1b757d14fabeaa3afbf09f0a" size="20" data-answer="YhEUVUJHQggZGmkGHkZs"></p>
+<p><input class="webex-solveme" id="webex-fc5c59b620d3a55ca31f149e8e2cb42d" size="20" data-answer="PUFHBkFMEFgaSDoASBdo"></p>
 </div>
 <div class="webex-solution">
 <p>The issue with the function is that it uses <code>print()</code> instead of <code>return()</code>. To fix it, we should replace <code>print(x^3)</code> with <code>return(x^3)</code>.</p>
